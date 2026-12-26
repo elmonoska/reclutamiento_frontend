@@ -9,6 +9,7 @@ import { useCatalogs } from "../contexts/CatalogContext";
 import type { TJobPosting } from "../types/api.type";
 import { formatDateTime, formatSalaryRange } from "../utils/format";
 import { getCatalogName } from "../utils/catalog";
+import InfoField from "../components/InfoField";
 
 export default function AppIndexPage() {
     const { isAuthenticated, user } = useAuth();
@@ -127,9 +128,9 @@ export default function AppIndexPage() {
             </div>
 
             <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-4 mb-6 space-y-4">
-                {/* buscar por tÃ­tulo */}
+                {/* buscar por titulo */}
                 <div>
-                    <label htmlFor="search" className="block text-sm font-medium text-gray-700 mb-1">Buscar por tÃ­tulo</label>
+                    <label htmlFor="search" className="block text-sm font-medium text-gray-700 mb-1">Buscar por titulo</label>
                     <input
                         id="search"
                         type="search"
@@ -140,9 +141,9 @@ export default function AppIndexPage() {
                     />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {/* Ã¡rea / categorÃ­a */}
+                    {/* Area / categoria */}
                     <div>
-                        <label htmlFor="jobCategory" className="block text-sm font-medium text-gray-700 mb-1">Ãrea / categorÃ­a</label>
+                        <label htmlFor="jobCategory" className="block text-sm font-medium text-gray-700 mb-1">Area / categoria </label>
                         <select id="jobCategory" value={idJobCategory} onChange={(e) => setIdJobCategory(e.target.value ? Number(e.target.value) : "")} className="w-full px-4 py-2.5 border border-gray-300 rounded-lg outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white">
                             <option value="">Todas</option>
                             {catalogs.jobCategories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -267,39 +268,18 @@ export default function AppIndexPage() {
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div className="bg-gray-50 rounded-lg p-4">
-                                        <p className="text-sm text-gray-500 mb-1">Salario</p>
-                                        <p className="font-semibold text-gray-900">{salaryLabel}</p>
-                                    </div>
-                                    <div className="bg-gray-50 rounded-lg p-4">
-                                        <p className="text-sm text-gray-500 mb-1">Estado</p>
-                                        <p className="font-semibold text-gray-900">{getCatalogName(catalogs.states, selectedJob.id_state)}</p>
-                                    </div>
-                                    <div className="bg-gray-50 rounded-lg p-4">
-                                        <p className="text-sm text-gray-500 mb-1">CategorÃ­a</p>
-                                        <p className="font-semibold text-gray-900">{getCatalogName(catalogs.jobCategories, selectedJob.id_job_category)}</p>
-                                    </div>
-                                    <div className="bg-gray-50 rounded-lg p-4">
-                                        <p className="text-sm text-gray-500 mb-1">Tipo de empleo</p>
-                                        <p className="font-semibold text-gray-900">{getCatalogName(catalogs.employmentTypes, selectedJob.id_employment_type)}</p>
-                                    </div>
-                                    <div className="bg-gray-50 rounded-lg p-4">
-                                        <p className="text-sm text-gray-500 mb-1">Nivel de experiencia</p>
-                                        <p className="font-semibold text-gray-900">{getCatalogName(catalogs.experienceLevels, selectedJob.id_experience_level)}</p>
-                                    </div>
-                                    <div className="bg-gray-50 rounded-lg p-4">
-                                        <p className="text-sm text-gray-500 mb-1">Nivel educativo</p>
-                                        <p className="font-semibold text-gray-900">{getCatalogName(catalogs.educationLevels, selectedJob.id_education_level)}</p>
-                                    </div>
-                                    <div className="bg-gray-50 rounded-lg p-4 md:col-span-2">
-                                        <p className="text-sm text-gray-500 mb-1">Modalidad de trabajo</p>
-                                        <p className="font-semibold text-gray-900">{getCatalogName(catalogs.workModels, selectedJob.id_work_model)}</p>
-                                    </div>
+                                    <InfoField label="Salario" value={salaryLabel} />
+                                    <InfoField label="Estado" value={getCatalogName(catalogs.states, selectedJob.id_state)} />
+                                    <InfoField label="Categoria" value={getCatalogName(catalogs.jobCategories, selectedJob.id_job_category)} />
+                                    <InfoField label="Tipo de empleo" value={getCatalogName(catalogs.employmentTypes, selectedJob.id_employment_type)} />
+                                    <InfoField label="Nivel de experiencia" value={getCatalogName(catalogs.experienceLevels, selectedJob.id_experience_level)} />
+                                    <InfoField label="Nivel educativo" value={getCatalogName(catalogs.educationLevels, selectedJob.id_education_level)} />
+                                    <InfoField label="Modalidad de trabajo" value={getCatalogName(catalogs.workModels, selectedJob.id_work_model)} />
                                 </div>
 
                                 <div className="space-y-6">
                                     <section>
-                                        <h3 className="text-xl font-semibold text-gray-900 mb-3">DescripciÃ³n</h3>
+                                        <h3 className="text-xl font-semibold text-gray-900 mb-3">Descripcion</h3>
                                         <div className="prose prose-sm max-w-none text-gray-700 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-2" dangerouslySetInnerHTML={{ __html: selectedJob.description || "" }} />
                                     </section>
                                     <section>
